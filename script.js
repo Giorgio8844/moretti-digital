@@ -1,6 +1,7 @@
-// Paste your form service URL here (e.g. from Formspree) to receive quote requests.
-// While this is empty the form runs in preview mode and sends nothing.
-const FORM_ENDPOINT = '';
+// Quote requests are emailed and stored by Web3Forms. This access key is designed to be public.
+const WEB3FORMS_KEY = 'da3604d0-b9ed-4c84-ab48-bedecf161afe';
+// Paste your Google Apps Script web app address here to also add each request to your sheet.
+const SHEET_URL = '';
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -113,16 +114,11 @@ $$('.industry').forEach(card => card.addEventListener('click', () => {
   if (result.hidden) { $('[name="trade"]', quote).value = card.dataset.trade; show(0); }
 }));
 
-function finish(title, text, summary) {
+function finish(title, text) {
   [...quote.children].forEach(c => c.hidden = c !== result);
   result.innerHTML = '<h3></h3><p></p>';
   $('h3', result).textContent = title;
   $('p', result).textContent = text;
-  if (summary) {
-    const pre = document.createElement('pre');
-    pre.textContent = summary;
-    result.append(pre);
-  }
   result.focus({ preventScroll: true });
 }
 
@@ -132,24 +128,25 @@ quote.addEventListener('submit', async e => {
   if (!valid()) return;
 
   const data = new FormData(quote);
-  const summary = [
-    ['Business type', data.get('trade')], ['Needs', data.getAll('needs').join(', ')],
-    ['Name', data.get('name')], ['Business', data.get('business')],
-    ['Email', data.get('email')], ['Phone', data.get('phone')], ['Message', data.get('message')]
-  ].filter(row => row[1]).map(row => `${row[0]}: ${row[1]}`).join('\n');
+  if (data.get('botcheck')) return; // hidden spam trap
+  const fields = Object.fromEntries(['trade', 'name', 'business', 'email', 'phone', 'message'].map(k => [k, data.get(k).trim()]));
+  fields.needs = data.getAll('needs').join(', ');
 
-  if (!FORM_ENDPOINT) {
-    finish('Preview mode: nothing was sent', 'The form is not connected to an inbox yet. This is what it would send:', summary);
-    return;
-  }
   send.disabled = true;
   send.textContent = 'Sending…';
   try {
-    const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error(res.status);
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: `New quote request: ${fields.trade}`, from_name: 'Moretti Digital website', ...fields })
+    });
+    const reply = await res.json();
+    if (!res.ok || !reply.success) throw new Error(reply.message || res.status);
+    // Apps Script does not allow the page to read its reply, so the email above is the backup.
+    if (SHEET_URL) fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(fields) }).catch(() => {});
     finish('Thank you, your request has been sent', 'We will be in touch about your website.');
   } catch {
-    error.textContent = 'Sorry, that did not send. Please try again.';
+    error.textContent = 'Sorry, that did not send. Please try again in a moment.';
     send.disabled = false;
     send.textContent = 'Request my free quote';
   }

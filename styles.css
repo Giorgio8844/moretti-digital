@@ -284,3 +284,9 @@ legend { color: var(--navy); font-weight: 600; font-size: .9rem; margin-bottom: 
   .js .reveal { opacity: 1; transform: none; }
   .btn:hover, .industry:hover img, .project:hover .phone { transform: none; }
 }
+
+.consent { font-size: .8rem; margin: 1rem 0 0; }
+.legal-page { max-width: 44rem; padding-block: 3rem 5rem; }
+.legal-page h1 { font-size: 2.4rem; }
+.legal-page h2 { font-size: 1.3rem; margin-top: 2.25rem; }
+
