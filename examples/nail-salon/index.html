@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- PREVIEW ONLY: remove the next line when the site goes live -->
+  <meta name="robots" content="noindex">
+  <title>Rose Nail Studio | Nail Salon in North London</title>
+  <meta name="description" content="Manicures, pedicures, gel and nail art at Rose Nail Studio in North London.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <p class="preview-bar"><strong>Concept design.</strong> Photos are illustrative and contact details are examples.</p>
+
+  <header class="site-header">
+    <div class="wrap flex h-[5rem] items-center justify-between gap-4">
+      <a href="#home" class="shrink-0">
+        <img src="assets/logo.svg" alt="Rose Nail Studio, home" width="170" height="48" class="h-11 w-auto">
+      </a>
+
+      <nav aria-label="Main" class="hidden min-[1180px]:block">
+        <ul class="flex gap-7">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#services">Treatments</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#work">Gallery</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hidden items-center gap-5 md:flex">
+        <a class="phone-link" href="tel:02079460734"><svg class="icon" data-icon="phone" aria-hidden="true"></svg>020 7946 0734</a>
+        <a class="btn btn-primary btn-small" href="#contact">Book Now</a>
+      </div>
+
+      <div class="flex items-center gap-2 min-[1180px]:hidden">
+        <a class="square-button md:!hidden" href="tel:02079460734" aria-label="Call 020 7946 0734"><svg class="icon" data-icon="phone" aria-hidden="true"></svg></a>
+        <button type="button" class="square-button menu-button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Menu</span>
+          <svg class="icon" data-icon="menu" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile" class="mobile-menu min-[1180px]:hidden" hidden>
+      <ul class="wrap py-3">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Treatments</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:02079460734">Call 020 7946 0734</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home">
+      <div class="wrap grid items-center gap-10 py-12 md:grid-cols-2 md:gap-14 md:py-20">
+        <div>
+          <p class="eyebrow">Nail salon in North London</p>
+          <h1>Beautiful Nails, Booked in Moments.</h1>
+          <p class="lead mt-7">From everyday manicures to detailed nail art, Rose Nail Studio gives your hands the care they deserve. Choose a treatment and request a time that suits you.</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a class="btn btn-primary" href="#contact">Book Now</a>
+            <a class="btn btn-outline" href="tel:02079460734"><svg class="icon mr-2" data-icon="phone" aria-hidden="true"></svg>Call Us</a>
+          </div>
+        </div>
+        <figure>
+          <img class="photo aspect-[4/3] md:aspect-square" src="assets/photos/hero.jpg" width="1100" height="733" alt="Hands with a pale pink manicure" fetchpriority="high">
+          <figcaption class="note mt-2">Illustrative photo</figcaption>
+        </figure>
+      </div>
+      <div class="wrap pb-12">
+        <ul class="points grid md:grid-cols-3">
+          <li><strong>Careful, Tidy Treatments</strong><span>Time taken to get the details right.</span></li>
+          <li><strong>Classic to Nail Art</strong><span>From a simple polish to a custom design.</span></li>
+          <li><strong>Local North London Studio</strong><span>Easy to reach and easy to book.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" class="section alt">
+      <div class="wrap">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Treatments</p>
+          <h2>Treatments for Every Occasion.</h2>
+          <p class="lead mt-5">Whether you want a quick refresh or something special, there is a treatment to suit you.</p>
+        </div>
+        <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-render="services"></ul>
+      </div>
+    </section>
+
+    <section id="why" class="section">
+      <div class="wrap">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Why choose us</p>
+          <h2>Nails You Can Be Proud Of.</h2>
+          <p class="lead mt-5">A good appointment should feel easy, from booking to the final coat.</p>
+        </div>
+        <ul class="benefits mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <li><h3>Easy Booking</h3><p>Request the time and treatment you want online.</p></li>
+          <li><h3>Attention to Detail</h3><p>Neat shaping, tidy cuticles and an even finish.</p></li>
+          <li><h3>Your Style</h3><p>Keep it subtle or try something bold.</p></li>
+          <li><h3>Relaxed Studio</h3><p>A calm place to sit back and take some time.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-20">
+        <figure>
+          <img class="photo aspect-[4/3] md:aspect-[4/5]" src="assets/photos/about.jpg" width="900" height="1350" alt="Nail technician giving a manicure" loading="lazy">
+          <figcaption class="note mt-2">Illustrative photo</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2>A Local Studio That Takes Its Time.</h2>
+          <p class="lead mt-5">Rose Nail Studio offers manicures, pedicures and nail art in North London.</p>
+          <p class="mt-4 max-w-[34rem] text-[#666666]">Book a treatment before an event or make it a regular visit. Tell us what you have in mind and we will help you choose.</p>
+
+          <div class="owner card mt-9">
+            <div class="owner-photo">Photo to follow</div>
+            <div>
+              <h3>A word from the owner</h3>
+              <p class="mt-1 text-[#666666]">[Owner&rsquo;s name and short personal introduction &ndash; to be added]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Gallery</p>
+        <h2>A Look at Our Styles.</h2>
+        <p class="lead mt-5">Ideas for your next set. These are illustrative photos, not pictures of this studio&rsquo;s own work.</p>
+        <ul class="mt-12 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3" data-render="work"></ul>
+      </div>
+    </section>
+
+    <section id="areas" class="section">
+      <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-20">
+        <div>
+          <p class="eyebrow">Areas we cover</p>
+          <h2>Visit Us in North London.</h2>
+          <p class="lead mt-5">Clients visit us from Muswell Hill and nearby areas.</p>
+          <ul class="mt-8 flex flex-wrap gap-2" data-render="areas"></ul>
+        </div>
+        <figure class="map card">
+          <svg viewBox="0 0 440 360" role="img" aria-labelledby="map-title">
+            <title id="map-title">Sketch map showing Muswell Hill with Finchley, East Finchley, Alexandra Palace, Highgate, Crouch End and Hampstead around it</title>
+            <circle class="map-ring" cx="255" cy="100" r="62"/>
+            <path class="map-line" d="M255 100 40 40M255 100 150 120M255 100 330 70M255 100 240 221M255 100 355 170M255 100 85 318"/>
+            <g class="map-dot">
+              <circle cx="40" cy="40" r="5"/><circle cx="150" cy="120" r="5"/><circle cx="330" cy="70" r="5"/>
+              <circle cx="240" cy="221" r="5"/><circle cx="355" cy="170" r="5"/><circle cx="85" cy="318" r="5"/>
+              <circle class="map-home" cx="255" cy="100" r="9"/>
+            </g>
+            <g class="map-label">
+              <text x="40" y="24" text-anchor="middle">Finchley</text>
+              <text x="145" y="145" text-anchor="middle">East Finchley</text>
+              <text x="330" y="50" text-anchor="middle">Alexandra Palace</text>
+              <text x="240" y="247" text-anchor="middle">Highgate</text>
+              <text x="355" y="196" text-anchor="middle">Crouch End</text>
+              <text x="85" y="344" text-anchor="middle">Hampstead</text>
+              <text class="map-home-label" x="255" y="80" text-anchor="middle">Muswell Hill</text>
+            </g>
+          </svg>
+          <figcaption class="note">Sketch map, not to scale</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="wrap grid gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Ready for Your Next Appointment?</h2>
+          <p class="lead mt-5">Choose a treatment and tell us when you would like to come in.</p>
+          <a class="btn btn-primary mt-8 w-full sm:w-auto" href="tel:02079460734"><svg class="icon mr-2" data-icon="phone" aria-hidden="true"></svg>Call Us: 020 7946 0734</a>
+
+          <dl class="details mt-9">
+            <div><dt>Phone</dt><dd><a href="tel:02079460734">020 7946 0734</a></dd></div>
+            <div><dt>Email</dt><dd data-render="email">[EMAIL ADDRESS &ndash; TO BE ADDED]</dd></div>
+            <div><dt>Location</dt><dd>North London</dd></div>
+            <div><dt>Opening hours</dt><dd class="hours" data-render="hours">[OPENING HOURS &ndash; TO BE ADDED]</dd></div>
+          </dl>
+        </div>
+
+        <div class="card self-start p-6 md:p-10">
+          <form id="quote-form" class="grid gap-5 sm:grid-cols-2">
+            <p class="note sm:col-span-2" data-preview-only>Example form: requests are not sent.</p>
+            <div>
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="f-phone">Phone number</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="f-email">Email address</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="f-service">Treatment</label>
+              <select id="f-service" name="service" data-render="options" required></select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="f-message">Message <span class="optional">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="5"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <button class="btn btn-primary w-full" type="submit">Request a Booking</button>
+            </div>
+          </form>
+          <p id="form-status" class="form-status" role="status" tabindex="-1"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]">
+      <div>
+        <img src="assets/logo.svg" alt="Rose Nail Studio" width="170" height="48" class="h-12 w-auto">
+        <p class="mt-5 max-w-sm text-[#666666]">Manicures, pedicures and nail art in a relaxed local studio.</p>
+        <p class="mt-3 max-w-sm text-[#666666]">Welcoming clients from Muswell Hill, Highgate, Crouch End, Finchley and nearby.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="space-y-2">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Treatments</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="space-y-2">
+        <li><a href="tel:02079460734">020 7946 0734</a></li>
+        <li data-render="email">[EMAIL ADDRESS &ndash; TO BE ADDED]</li>
+        <li>North London</li>
+      </ul>
+    </div>
+    <div class="wrap"><p class="legal py-5">&copy; <span id="year">2026</span> Rose Nail Studio. Concept design by Moretti Digital.</p></div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-outline" href="tel:02079460734">Call</a>
+    <a class="btn btn-primary" href="#contact">Book Now</a>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
